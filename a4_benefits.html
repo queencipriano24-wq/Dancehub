@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Dance Hub</title>
+<style>
+body{
+	background-image: 
+url("https://i.pinimg.com/1200x/be/67/67/be67670c149a369a1f81415400c46352.jpg");
+	background-size: cover;
+	background-repeat: no-repeat;
+	background-position: center;
+	background-attachment: fixed;
+	margin: 0;
+	min-height: 100vh;
+}
+body{
+	margin:0;
+	padding:0;
+	font-size:20px;
+	}
+h1, h2, p {
+	margin:10px;
+	}
+
+ul.navbar {
+	list-style-type:none;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	background-color: transparent  ;
+	position: sticky;
+	top:0;
+	}
+ul li.navbar{
+	float:left;
+	}
+ul li a {
+	display: block;
+	color: white;
+	text-align:center;
+	padding: 10px 14px;
+	text-decoration: none;
+	}
+ul li a:hover {
+	background-color: #9370db;
+	}
+ul li a.active {
+	background-color: transparent;
+	}
+.search{
+	width: 330px;
+	float: right;
+	margin-right:-15%;
+}
+
+.srch{
+	font-family: 'Times New Roman';
+	width: 200px;
+	height: 40px;
+	background: transparent;
+	border: 1px solid #9370db;
+	margin-top: -15%;
+	color: #fff;
+	border-right: none;
+	font-size: 16px;
+	float: left;
+	margin-left: -100%;
+	padding: 10px;
+	border-bottom-left-radius: 5px;
+	border-top-left-radius: 5px;
+}
+
+.btn{
+	width: 100px;
+	height: 40px;
+	background: #9370db;
+	border: 2px solid #9370db;
+	margin-top: -15%;
+	color: #fff;
+	font-size: 15px;
+	border-bottom-right-radius: 5px;
+	border-top-right-radius: 5px;
+	float: right;
+	margin-right: 110%;
+}
+
+.btn:focus{
+	outline: none;
+}
+
+.srch:focus{
+	outline: none;
+}
+
+ul li a.active {
+	background-color: none;
+	}
+.logo{
+	color:#9370db;
+	font-size:30px;
+	font-family: Cursive;
+	}
+
+.content{
+	width: 900px;
+	height: auto;
+	margin: auto;
+	color: #fff;
+	position: relative;
+	float: left;
+}
+
+.content .par{
+	padding-left:35px;
+	padding-bottom: 25px;
+	font-family: Arial;
+	letter-spacing: 1px;
+	line-height: 20px;
+	font-size: 20px;
+}
+
+.content h1{
+	font-family: 'Times New Roman';
+	font-size: 40px;
+	padding-left: 20px;
+	margin-top: 15px;
+	letter-spacing: 1px;
+}
+
+.content .cn{
+	width: 100px;
+	height: 35px;
+	background: #fff;
+	border: none;
+	margin-bottom: 15px;
+	margin-left: 30px;
+	font-size: 10px;
+	border-radius: 5px;
+	cursor: pointer;
+	transition: .4s ease-in-out;
+}
+
+.content .cn a{
+	text-decoration: none;
+	color: #000;
+	transition: .3s ease-in-out;
+}
+
+.cn:hover{
+	background-color: #caa9f3;
+}
+
+.content span{
+	color: #caa9f3;
+	font-size: 60px;
+}
+
+.form{
+	width: 200px;
+	height: 350px;
+	background: linear-gradient(to top, rgba(0,0,0,0.8)50%, rgba(0,0,0,0.8)50%);
+	position: absolute;
+	top: 5%;
+	left: 90%;
+	border-radius: 5px;
+	padding: 25px;
+}
+
+.form h2{
+	width: 200px;
+	font-family: sans-serif;
+	text-align: center;
+	color: #caa9f3;
+	font-size: 13px;
+	background-color: #fff;
+	border-radius: 5px;
+	margin: 2px;
+	padding: 5px;
+}
+
+.form input{
+	width: 200px;
+	height: 20px;
+	background: transparent;
+	border-bottom: 1px solid #fff;
+	border-top: none;
+	border-right: none;
+	border-left: none;
+	color: #fff;
+	font-size: 10px;
+	letter-spacing: 1px;
+	margin-top: 30px;
+	font-family: sans-serif;
+}
+
+.form input:focus{
+	outline: none;
+}
+
+::placeholder{
+	color: #fff;
+	font-family: Arial;
+}
+
+.btnn{
+	width: 200px;
+	height: 30px;
+	background: #caa9f3;
+	border: none;
+	margin-top: 30px;
+	font-size: 15px;
+	border-radius: 9px;
+	cursor: pointer;
+	color: white;
+	transition: 0.4s ease-in-out;
+}
+
+.btnn:hover{
+	background: #fff;
+	color: #caa9f3;
+}
+
+.btnn a{
+	text-decoration: none;
+	color: #000;
+	font-weight: bold;
+}
+
+.form .link{
+	font-family: Arial;
+	font-size: 15px;
+	padding-top: 20px;
+	text-align: center;
+}
+
+.form .link a{
+	text-decoration: none;
+	color:#fff;
+}
+
+.liw{
+	padding-top: 10px;
+	padding-bottom: 5px;
+	text-align: center;
+}
+
+.icon a{
+	text-decoration: none;
+	color: #fff;
+}
+
+.icon ion-icon{
+	color: #fff;
+	font-size: 20px;
+	padding-left: 15px;
+	padding-top: 20px;
+	transition: 0.3s ease-in-out;
+}
+
+.icon ion-icon:hover{
+	color:#caa9f3;
+	
+}
+
+.hero {
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.hero h1 {
+    font-size: 80px;
+    font-style: italic;
+    color: #e4a1ff;
+    text-shadow: 0 0 20px #a020f0;
+}
+
+.hero h1 span {
+    display: block;
+    font-size: 75px;
+}
+
+.hero p {
+    margin-top: 15px;
+    font-size: 18px;
+	color: #fff;
+}
+
+.benefits {
+    padding: 60px 6%;
+    text-align: center;
+}
+
+.benefits h2 {
+    font-size: 32px;
+    color: #d58aff;
+}
+
+.subtitle {
+    margin: 15px 0 35px;
+    color: #d8c5e5;
+}
+
+.benefit-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    gap: 18px;
+    padding: 25px;
+    min-height: 170px;
+    border: 1px solid #b84aff;
+    border-radius: 22px;
+    background: linear-gradient(
+        135deg, #390052, #180022
+    );
+    box-shadow: 0 0 12px #7b1fa2;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 25px #c45bff;
+}
+
+.card h3 {
+    color: #e5aaff;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #eee0f5;
+    line-height: 1.6;
+    font-size: 14px;
+}
+img{
+	border-radius: 20px;
+	border-style: solid; color: purple;
+}
+
+</style>
+</head>
+<body>
+	<div class="main">
+	  	     <div class="icon">
+	        <h2 class="logo">QaC</h2>
+	   	</div>
+	     <div class="menu">
+<ul class="navbar">
+<li class="navbar"><a class="active" href="index.html"><b>LOGO</a></li></b>
+<li class="navbar"><a href="a1_home.html"><b>HOME</a></li></b>
+<li class="navbar"><a href="a2_dance styles.html"><b>DANCE STYLES</a></li></b>
+<li class="navbar"><a href="a3_history.html"><b>HISTORY</a></li></b>
+<li class="navbar"><a href="a4_benefits.html"><b><i>BENEFITS</i></a></li></b>
+<li class="navbar"><a href="a5_dance tips.html"><b>DANCE TIPS</a></li></b>
+</ul>
+
+	</div>
+	</div>
+	<div class="search">
+	<input class="srch" type="search" name=" " placeholder="Type to text">
+	<a href="#"> <button class="btn">Search</button></a>
+	</div>
+
+<header class="hero">
+
+    <h1>
+        Benefits of
+        <span>DANCE</span>
+    </h1>
+
+    <p>
+        Dancing improves physical fitness, sharpens cognitive function, <br>reduces stress, and builds social connection</br>
+    </p>
+
+</header>
+   <div class="benefit-container">
+
+        <div class="card">
+          <img src="C:\Users\USER\OneDrive\OneDrive - DEPARTMENT OF EDUCATION\Website Page_Quenny A. Cipriano\images\h and l.jpg" width="55%" height="60%">
+            <div>
+                <h3>Heart and lung health</h3>
+                <p>
+                    Up-tempo styles act as aerobic exercise, <br>boosting stamina and supporting cardiovascular health.</br>
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="C:\Users\USER\OneDrive\OneDrive - DEPARTMENT OF EDUCATION\Website Page_Quenny A. Cipriano\images\Strength and calorie burn.jpg" width="55%" height="60%">
+            <div>
+                <h3>Strength and calorie burn</h3>
+                <p>
+                     Multi-directional movements work major muscle groups and burn roughly 90 to <br>252 calories in 30 minutes, depending on style and body weight</br>
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+           <img src="C:\Users\USER\OneDrive\OneDrive - DEPARTMENT OF EDUCATION\Website Page_Quenny A. Cipriano\images\Balance, posture, and bone density.jpg" width="55%" height="60%">
+            <div>
+                <h3>Balance, posture, and bone density</h3>
+                <p>
+                    It allows people to express themselves
+                    and develop confidence.
+                </p>
+            </div>
+        </div>
+
+<div class="card">
+           <img src="C:\Users\USER\OneDrive\OneDrive - DEPARTMENT OF EDUCATION\Website Page_Quenny A. Cipriano\images\Sharper memory and focus.jpg" width="55%" height="60%">
+            <div>
+                <h3>Sharper memory and focus</h3>
+                <p>
+                     Learning steps and patterns challenges <br>memory and attention networks in the brain</br>
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+         <img src="C:\Users\USER\OneDrive\OneDrive - DEPARTMENT OF EDUCATION\Website Page_Quenny A. Cipriano\images\Stress and mood relief.jpg" width="55%" height="60%">    
+            <div>
+                <h3>Stress and mood relief</h3>
+                <p>
+                     Physical activity and music lower stress hormones while releasing <br>feel-good chemicals that ease anxiety and lift mood</br>
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+             <img src="C:\Users\USER\OneDrive\OneDrive - DEPARTMENT OF EDUCATION\Website Page_Quenny A. Cipriano\images\Confidence and expression.jpg" width="55%" height="60%">    
+            <div>
+                <h3>Confidence and expression</h3>
+                <p>
+                     Mastering routines and moving freely builds self-esteem<br> and offers a healthy outlet for emotion</br>
+                </p>
+            </div>
+        </div>
+
+    </div>
+       
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+

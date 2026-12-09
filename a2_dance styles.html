@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Dance Hub</title>
+<style>
+body{
+	background-image: 
+url("https://i.pinimg.com/1200x/79/cf/e2/79cfe2f4c4908dbecd536b0975080512.jpg");
+	background-size: cover;
+	background-repeat: no-repeat;
+	background-position: center;
+	background-attachment: fixed;
+	margin: 0;
+	min-height: 100vh;
+}
+body{
+	margin:0;
+	padding:0;
+	font-size:20px;
+	}
+h1, h2, p {
+	margin:10px;
+	}
+
+ul.navbar {
+	list-style-type:none;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	background-color: transparent  ;
+	position: sticky;
+	top:0;
+	}
+ul li.navbar{
+	float:left;
+	}
+ul li a {
+	display: block;
+	color: white;
+	text-align:center;
+	padding: 10px 14px;
+	text-decoration: none;
+	}
+ul li a:hover {
+	background-color: #ff69b4;
+	}
+ul li a.active {
+	background-color: transparent;
+	}
+.search{
+	width: 330px;
+	float: right;
+	margin-right:-15%;
+}
+
+.srch{
+	font-family: 'Times New Roman';
+	width: 200px;
+	height: 40px;
+	background: transparent;
+	border: 1px solid #caa9f3;
+	margin-top: -15%;
+	color: #fff;
+	border-right: none;
+	font-size: 16px;
+	float: left;
+	margin-left: -100%;
+	padding: 10px;
+	border-bottom-left-radius: 5px;
+	border-top-left-radius: 5px;
+}
+
+.btn{
+	width: 100px;
+	height: 40px;
+	background: #caa9f3;
+	border: 2px solid #caa9f3;
+	margin-top: -15%;
+	color: #fff;
+	font-size: 15px;
+	border-bottom-right-radius: 5px;
+	border-top-right-radius: 5px;
+	float: right;
+	margin-right: 110%;
+}
+
+.btn:focus{
+	outline: none;
+}
+
+.srch:focus{
+	outline: none;
+}
+
+ul li a.active {
+	background-color: none;
+	}
+.logo{
+	color:#caa9f3;
+	font-size:30px;
+	font-family: Cursive;
+	}
+
+.content{
+	width: 900px;
+	height: auto;
+	margin: auto;
+	color: #fff;
+	position: relative;
+	float: left;
+}
+
+.content .par{
+	padding-left:35px;
+	padding-bottom: 25px;
+	font-family: Arial;
+	letter-spacing: 1px;
+	line-height: 20px;
+	font-size: 20px;
+}
+
+.content h1{
+	font-family: 'Times New Roman';
+	font-size: 40px;
+	padding-left: 20px;
+	margin-top: 15px;
+	letter-spacing: 1px;
+}
+
+.content .cn{
+	width: 100px;
+	height: 35px;
+	background: #fff;
+	border: none;
+	margin-bottom: 15px;
+	margin-left: 30px;
+	font-size: 10px;
+	border-radius: 5px;
+	cursor: pointer;
+	transition: .4s ease-in-out;
+}
+
+.content .cn a{
+	text-decoration: none;
+	color: #000;
+	transition: .3s ease-in-out;
+}
+
+.cn:hover{
+	background-color: #caa9f3;
+}
+
+.content span{
+	color: #caa9f3;
+	font-size: 60px;
+}
+
+.form{
+	width: 200px;
+	height: 350px;
+	background: linear-gradient(to top, rgba(0,0,0,0.8)50%, rgba(0,0,0,0.8)50%);
+	position: absolute;
+	top: 5%;
+	left: 90%;
+	border-radius: 5px;
+	padding: 25px;
+}
+
+.form h2{
+	width: 200px;
+	font-family: sans-serif;
+	text-align: center;
+	color: #caa9f3;
+	font-size: 13px;
+	background-color: #fff;
+	border-radius: 5px;
+	margin: 2px;
+	padding: 5px;
+}
+
+.form input{
+	width: 200px;
+	height: 20px;
+	background: transparent;
+	border-bottom: 1px solid #fff;
+	border-top: none;
+	border-right: none;
+	border-left: none;
+	color: #fff;
+	font-size: 10px;
+	letter-spacing: 1px;
+	margin-top: 30px;
+	font-family: sans-serif;
+}
+
+.form input:focus{
+	outline: none;
+}
+
+::placeholder{
+	color: #fff;
+	font-family: Arial;
+}
+
+.btnn{
+	width: 200px;
+	height: 30px;
+	background: #caa9f3;
+	border: none;
+	margin-top: 30px;
+	font-size: 15px;
+	border-radius: 9px;
+	cursor: pointer;
+	color: white;
+	transition: 0.4s ease-in-out;
+}
+
+.btnn:hover{
+	background: #fff;
+	color: #caa9f3;
+}
+
+.btnn a{
+	text-decoration: none;
+	color: #000;
+	font-weight: bold;
+}
+
+.form .link{
+	font-family: Arial;
+	font-size: 15px;
+	padding-top: 20px;
+	text-align: center;
+}
+
+.form .link a{
+	text-decoration: none;
+	color:#fff;
+}
+
+.liw{
+	padding-top: 10px;
+	padding-bottom: 5px;
+	text-align: center;
+}
+
+.icon a{
+	text-decoration: none;
+	color: #fff;
+}
+
+.icon ion-icon{
+	color: #fff;
+	font-size: 20px;
+	padding-left: 15px;
+	padding-top: 20px;
+	transition: 0.3s ease-in-out;
+}
+
+.icon ion-icon:hover{
+	color:#caa9f3;
+	
+}
+.container{
+	diplay: flex;
+	flex-direction: column;
+	background-color: #663399;
+	height: 155px;
+	border-radius: 20px;
+}
+
+.conatiner div{
+	width: 100px;
+	margin: 10px;
+	text-align: center;
+	font-size: 40px;
+}
+
+.container img{
+	width: 250px;
+	height:150px;
+	float: left;
+	margin-right: 15px;
+	border-style:  solid; color:pink;
+	display: block;
+	border-radius: 20px;
+}
+
+.container p{
+	color: #fff;
+}
+
+.container h4{
+	font-size: 30px;
+}
+
+.container h3{
+	font-size: 30px;
+}
+
+.container a{
+	color: pink;
+}
+</style>
+
+</head>
+<body>
+	<div class="main">
+	  	     <div class="icon">
+	        <h2 class="logo">QaC</h2>
+	   	</div>
+	     <div class="menu">
+<ul class="navbar">
+<li class="navbar"><a class="active" href="index.html"><b>LOGO</a></li></b>
+<li class="navbar"><a href="a1_home.html"><b>HOME</a></li></b>
+<li class="navbar"><a href="a2_dance styles.html"><b><i>DANCE STYLES</i></a></li></b>
+<li class="navbar"><a href="a3_history.html"><b>HISTORY</a></li></b>
+<li class="navbar"><a href="a4_benefits.html"><b>BENEFITS</a></li></b>
+<li class="navbar"><a href="a5_dance tips.html"><b>DANCE TIPS</a></li></b>
+</ul>
+
+	</div>
+	</div>
+	<div class="search">
+	<input class="srch" type="search" name=" " placeholder="Type to text">
+	<a href="#"> <button class="btn">Search</button></a>
+	</div>
+
+<div class="container">
+<img src="C:\Users\USER\OneDrive\OneDrive - DEPARTMENT OF EDUCATION\Website Page_Quenny A. Cipriano\images\BALLET PIC.jpg">
+<div class="card-content">
+<h3 style="color:#fff">BALLET</h3>
+<p>a graceful, highly disciplined, and structured dance originating from the Italian Renaissance and refined in France and Russia, focusing on precise footwork, posture, and point work.</p>
+<a href="https://www.youtube.com/watch?v=0GsajWIF3ws&list=RD0GsajWIF3ws&start_radio=1">♡Swan Lake – Dance of the cygnets (The Royal Ballet)♡</a>
+</div>
+</div>
+<div class="container">
+<img src="C:\Users\USER\OneDrive\OneDrive - DEPARTMENT OF EDUCATION\Website Page_Quenny A. Cipriano\images\Hiphop pic.jpg">
+<div class="card-content">
+<h4 style="color:#fff">Hip-Hop / Street Dance</h4>
+<p>an energetic and improvisational urban style that emerged in the 1970s, encompassing breaking, popping, locking, and freestyle movements.</p>
+<a href="https://www.youtube.com/watch?v=NXPQsHD-iYI">♡1st Round / IDL 2026 Seoul(Judas)♡</a>
+</div>
+</div>
+<div class="container">
+<img src="C:\Users\USER\OneDrive\OneDrive - DEPARTMENT OF EDUCATION\Website Page_Quenny A. Cipriano\images\Ballroom and Latin pic.jpg">
+<div class="card-content">
+<h4 style="color:#fff">Ballroom and Latin</h4>
+<p>partnered dances divided into smooth/standard styles (such as the Waltz, Tango, and Foxtrot) and rhythmic/Latin styles (such as the Cha-Cha, Salsa, Rumba, and Bachata).</p>
+<a href="https://www.youtube.com/watch?v=LT-j_BftvzM">♡Stefano Di Filippo & Dasha Presentation Dance UK Open 2019 DSI TV♡</a>
+</div>
+</div>
+<div class="container">
+<img src="C:\Users\USER\OneDrive\OneDrive - DEPARTMENT OF EDUCATION\Website Page_Quenny A. Cipriano\images\Contemporary and Modern pic.jpg">
+<div class="card-content">
+<h4 style="color:#fff">Contemporary and Modern </h4>
+<p>Expressive styles that blend the technique of ballet and modern dance, emphasizing fluid torso movements, floorwork, and emotional storytelling.</p>
+<a href="https://www.youtube.com/watch?v=iaJNX6pa2Tc">♡Hiraya Contemporary Dance Company | Dance Supremacy International 2024 | Big Crew Div♡</a>
+</div>
+</div>
+<div class="container">
+<img src="C:\Users\USER\OneDrive\OneDrive - DEPARTMENT OF EDUCATION\Website Page_Quenny A. Cipriano\images\Jazz pic.jpg">
+<div class="card-content">
+<h4 style="color:#fff">Jazz </h4>
+<p>An upbeat, dynamic style with African roots, known for sharp, dramatic movements, isolations, and syncopated rhythm.</p>
+<a href="https://www.youtube.com/watch?v=CSJmFw_aBoQ">♡BILLIE JEAN: Jazz Large Group (2026)♡</a>
+</div>
+</div>
+<div class="container">
+<img src="C:\Users\USER\OneDrive\OneDrive - DEPARTMENT OF EDUCATION\Website Page_Quenny A. Cipriano\images\Tap dance pic.jpg">
+<div class="card-content">
+<h4 style="color:#fff">Tap Dance</h4>
+<p>A percussive dance style where dancers wear shoes with metal plates to create crisp, rhythmic sounds with their feet.</p>
+<a href="https://www.youtube.com/watch?v=Q4FYNF02yEM">
+♡"Cups" Tap Dance - Anna Kendrick (Pitch Perfect) @ChrisRiceNY♡</a>
+</div>
+</div>
+<div class="container">
+<img src="C:\Users\USER\OneDrive\OneDrive - DEPARTMENT OF EDUCATION\Website Page_Quenny A. Cipriano\images\Folk and Cultural dance pic.jpg">
+<div class="card-content">
+<h4 style="color:#fff">Falk and Cultural Dance</h4>
+<p>Traditional dances passed down through generations such as regional Philippine folk dances like Tinikling, Irish stepdance, or flamenco that celebrate local heritage and storytelling.</p>
+<a href="https://www.youtube.com/watch?v=emiCwqoPyac">♡1st Place: Pandanggo sa Bulig Folk Dance - NCR | National PASUC-NCAF 2026 Folk Dance Competition♡</a>
+</div>
+</div>
+
+
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
