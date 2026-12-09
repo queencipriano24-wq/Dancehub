@@ -1,336 +1,816 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dance Hub</title>
 <style>
-body{
-	background-image: 
-url("https://i.pinimg.com/736x/78/fe/9c/78fe9c343d83cf5731eeba8297b013a0.jpg");
+* {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	background-image: url("https://i.pinimg.com/736x/78/fe/9c/78fe9c343d83cf5731eeba8297b013a0.jpg");
 	background-size: cover;
 	background-repeat: no-repeat;
 	background-position: center;
 	background-attachment: fixed;
 	margin: 0;
+	padding: 0;
+	font-family: Arial, sans-serif;
+	font-size: 18px;
+	color: #fff;
 	min-height: 100vh;
 }
-body{
-	margin:0;
-	padding:0;
-	font-size:20px;
-	}
-h1, h2, p {
-	margin:10px;
-	}
 
-ul.navbar {
-	list-style-type:none;
+/* Sticky Top Navigation Bar */
+.top-nav {
+	position: sticky;
+	top: 0;
+	z-index: 1000;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	padding: 12px 24px;
+	background: rgba(24, 0, 34, 0.92);
+	border-bottom: 1px solid #caa9f3;
+}
+
+.logo {
+	color: #caa9f3;
+	font-size: 28px;
+	font-family: Cursive;
+	margin: 0;
+}
+
+.nav-links {
+	list-style: none;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
 	margin: 0;
 	padding: 0;
-	overflow: hidden;
-	background-color: transparent  ;
-	position: sticky;
-	top:0;
-	}
-ul li.navbar{
-	float:left;
-	}
-ul li a {
+}
+
+.nav-links a {
 	display: block;
-	color: #caa9f3;
-	text-align:center;
-	padding: 10px 14px;
-	text-decoration: none;
-	}
-ul li a:hover {
-	background-color: #caa9f3;
-	}
-ul li a.active {
-	background-color: transparent;
-	}
-.search{
-	width: 330px;
-	float: right;
-	margin-right:-15%;
-}
-
-.srch{
-	font-family: 'Times New Roman';
-	width: 200px;
-	height: 40px;
-	background: transparent;
-	border: 1px solid #caa9f3;
-	margin-top: -17%;
 	color: #fff;
-	border-right: none;
-	font-size: 16px;
-	float: left;
-	margin-left: -100%;
-	padding: 10px;
-	border-bottom-left-radius: 5px;
-	border-top-left-radius: 5px;
+	text-align: center;
+	padding: 8px 14px;
+	text-decoration: none;
+	border-radius: 6px;
+	font-size: 15px;
+	font-weight: bold;
+	transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-.btn{
-	width: 100px;
-	height: 40px;
-	background: #caa9f3;
-	border: 2px solid #caa9f3;
-	margin-top: -17%;
+.nav-links a:hover {
+	background-color: #caa9f3;
+	color: #180022;
+}
+
+.search {
+	display: flex;
+	align-items: center;
+}
+
+.srch {
+	font-family: 'Times New Roman', serif;
+	width: 190px;
+	height: 36px;
+	background: rgba(255, 255, 255, 0.1);
+	border: 1px solid #caa9f3;
+	border-right: none;
 	color: #fff;
 	font-size: 15px;
-	border-bottom-right-radius: 5px;
-	border-top-right-radius: 5px;
-	float: right;
-	margin-right: 110%;
+	padding: 8px 10px;
+	border-radius: 5px 0 0 5px;
 }
 
-.btn:focus{
+.btn {
+	height: 36px;
+	padding: 0 14px;
+	background: #caa9f3;
+	border: 1px solid #caa9f3;
+	color: #180022;
+	font-weight: bold;
+	font-size: 14px;
+	border-radius: 0 5px 5px 0;
+	cursor: pointer;
+}
+
+.btn:focus,
+.srch:focus {
 	outline: none;
 }
 
-.srch:focus{
-	outline: none;
+::placeholder {
+	color: #e5d8f5;
 }
 
-ul li a.active {
-	background-color: none;
-	}
-.logo{
-	color:#caa9f3;
-	font-size:30px;
-	font-family: Cursive;
-	}
+/* Hero Banner + Login Form */
+.hero-banner {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 30px;
+	max-width: 1200px;
+	margin: 30px auto;
+	padding: 20px;
+}
 
-.content{
-	width: 900px;
-	height: auto;
-	margin: auto;
+.content {
+	flex: 1 1 500px;
+}
+
+.content h1 {
+	font-family: 'Times New Roman', serif;
+	font-size: 56px;
+	line-height: 1.1;
+	margin: 0 0 16px;
+	background: none;
+	text-align: left;
 	color: #fff;
-	position: relative;
-	float: left;
 }
 
-.content .par{
-	padding-left:35px;
-	padding-bottom: 25px;
-	font-family: Arial;
-	letter-spacing: 1px;
-	line-height: 20px;
-	font-size: 20px;
+.content h1 span {
+	color: #caa9f3;
 }
 
-.content h1{
-	font-family: 'Times New Roman';
-	font-size: 40px;
-	padding-left: 20px;
-	margin-top: 15px;
-	letter-spacing: 1px;
+.content .par {
+	font-size: 19px;
+	line-height: 1.6;
+	margin: 0 0 24px;
+	background: rgba(0, 0, 0, 0.45);
+	padding: 14px 18px;
+	border-radius: 10px;
 }
 
-.content .cn{
-	width: 100px;
-	height: 30px;
+.content .cn {
+	padding: 12px 24px;
 	background: #fff;
 	border: none;
-	margin-bottom: 15px;
-	margin-left: 30px;
-	font-size: 10px;
-	border-radius: 5px;
+	font-size: 14px;
+	font-weight: bold;
+	border-radius: 6px;
 	cursor: pointer;
-	transition: .4s ease-in-out;
+	transition: 0.3s ease;
 }
 
-.content .cn a{
+.content .cn a {
 	text-decoration: none;
-	color: #000;
-	transition: .3s ease-in-out;
+	color: #180022;
 }
 
-.cn:hover{
+.cn:hover {
 	background-color: #caa9f3;
 }
 
-.content span{
-	color: #caa9f3;
-	font-size: 60px;
-}
-
-.form{
-	width: 200px;
-	height: 300px;
-	background: linear-gradient(to top, rgba(0,0,0,0.8)50%, rgba(0,0,0,0.8)50%);
-	position: absolute;
-	top: 5%;
-	left: 90%;
-	border-radius: 10px;
-	padding: 25px;
-}
-
-.form h2{
-	width: 200px;
-	font-family: sans-serif;
+.form {
+	flex: 0 1 280px;
+	background: rgba(0, 0, 0, 0.82);
+	border: 1px solid #caa9f3;
+	border-radius: 12px;
+	padding: 24px;
 	text-align: center;
-	color: #caa9f3;
-	font-size: 13px;
+}
+
+.form h2 {
+	font-family: sans-serif;
+	color: #663399;
+	font-size: 16px;
 	background-color: #fff;
-	border-radius: 10px;
-	margin: 2px;
+	border-radius: 6px;
+	margin: 0 0 12px;
 	padding: 8px;
 }
 
-.form input{
-	width: 200px;
-	height: 20px;
+.form input {
+	width: 100%;
+	height: 32px;
 	background: transparent;
+	border: none;
 	border-bottom: 1px solid #fff;
-	border-top: none;
-	border-right: none;
-	border-left: none;
 	color: #fff;
-	font-size: 10px;
-	letter-spacing: 1px;
-	margin-top: 30px;
-	font-family: sans-serif;
+	font-size: 14px;
+	margin-top: 18px;
 }
 
-.form input:focus{
+.form input:focus {
 	outline: none;
+	border-bottom-color: #caa9f3;
 }
 
-::placeholder{
-	color: #fff;
-	font-family: Arial;
-}
-
-.btnn{
-	width: 200px;
-	height: 30px;
+.btnn {
+	width: 100%;
+	height: 36px;
 	background: #caa9f3;
 	border: none;
-	margin-top: 30px;
+	margin-top: 24px;
 	font-size: 15px;
-	border-radius: 9px;
+	font-weight: bold;
+	border-radius: 8px;
 	cursor: pointer;
-	color: white;
-	transition: 0.4s ease-in-out;
+	transition: 0.3s ease;
 }
 
-.btnn:hover{
+.btnn:hover {
 	background: #fff;
+}
+
+.btnn a {
+	text-decoration: none;
+	color: #180022;
+}
+
+.form .link {
+	font-size: 14px;
+	margin-top: 16px;
+}
+
+.form .link a {
+	color: #caa9f3;
+	text-decoration: none;
+}
+
+.liw {
+	margin: 12px 0 8px;
+	font-size: 14px;
+}
+
+.icon {
+	display: flex;
+	justify-content: center;
+	gap: 14px;
+}
+
+.icon a {
+	color: #fff;
+	font-size: 20px;
+	transition: 0.3s ease;
+}
+
+.icon a:hover {
 	color: #caa9f3;
 }
 
-.btnn a{
-	text-decoration: none;
-	color: #000;
+/* Main Page Sections */
+section {
+	max-width: 1200px;
+	margin: 40px auto;
+	padding: 0 20px;
+	scroll-margin-top: 80px;
+}
+
+.section-banner {
+	text-align: center;
+	background-color: #9370db;
+	color: #fff;
+	padding: 14px;
+	border-radius: 10px;
+	font-size: 32px;
+	margin-bottom: 18px;
+}
+
+.history-banner {
+	background-color: #ff7f50;
+	color: #fff;
+}
+
+.intro-text {
+	background-color: rgba(24, 0, 34, 0.82);
+	color: #fff;
+	padding: 16px 20px;
+	border-radius: 10px;
+	line-height: 1.6;
+	margin-bottom: 18px;
+}
+
+/* Horizontal Feature Containers (Styles & Tips) */
+.container {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+	background-color: #663399;
+	padding: 18px;
+	border-radius: 20px;
+	margin-bottom: 16px;
+	border: 1px solid #caa9f3;
+}
+
+.container img {
+	width: 240px;
+	height: 150px;
+	object-fit: cover;
+	border: 2px solid pink;
+	border-radius: 15px;
+	flex-shrink: 0;
+}
+
+.card-content {
+	flex: 1;
+}
+
+.card-content h3,
+.card-content h4 {
+	margin: 0 0 8px;
+	font-size: 24px;
+	color: #fff;
+	text-align: left;
+}
+
+.card-content p {
+	margin: 0 0 10px;
+	color: #ffe4e1;
+	line-height: 1.5;
+	font-size: 16px;
+}
+
+.card-content a {
+	color: #ffd1dc;
 	font-weight: bold;
-}
-
-.form .link{
-	font-family: Arial;
-	font-size: 10px;
-	padding-top: 20px;
-	text-align: center;
-}
-
-.form .link a{
 	text-decoration: none;
-	color:#fff;
 }
 
-.liw{
-	padding-top: 15px;
-	padding-bottom: 10px;
-	text-align: center;
+.card-content a:hover {
+	text-decoration: underline;
 }
 
-.icon a{
-	text-decoration: none;
+/* History Image Strip */
+.image-strip {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 16px;
+	background-color: #663399;
+	padding: 18px;
+	border-radius: 20px;
+	margin-bottom: 24px;
+}
+
+.image-strip img {
+	width: 100%;
+	height: 200px;
+	object-fit: cover;
+	border: 3px solid #ffd700;
+	border-radius: 15px;
+}
+
+/* Dance Evolution & Philippine Dance Grids */
+.dance-container {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 22px;
+	margin-bottom: 28px;
+}
+
+.dance-card {
+	background: #8b0000;
+	border-radius: 20px;
+	overflow: hidden;
+	box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+	transition: transform 0.3s ease;
+}
+
+.dance-card:hover {
+	transform: translateY(-6px);
+}
+
+.dance-card img {
+	width: 100%;
+	height: 200px;
+	object-fit: cover;
+	display: block;
+}
+
+.dance-info {
+	padding: 18px;
+}
+
+.dance-info h4 {
+	font-size: 21px;
+	margin: 0 0 8px;
 	color: #fff;
 }
 
-.icon ion-icon{
+.dance-info p {
+	font-size: 15px;
+	line-height: 1.5;
+	margin: 0;
+	color: #ffe4e1;
+}
+
+/* Benefits Section */
+.hero {
+	text-align: center;
+	padding: 20px;
+	margin-bottom: 20px;
+}
+
+.hero h1 {
+	font-size: 56px;
+	font-style: italic;
+	color: #e4a1ff;
+	text-shadow: 0 0 20px #a020f0;
+	margin: 0;
+}
+
+.hero h1 span {
+	display: block;
+	font-size: 64px;
+}
+
+.hero p {
+	margin-top: 12px;
+	font-size: 18px;
 	color: #fff;
-	font-size: 20px;
-	padding-left: 15px;
-	padding-top: 10px;
-	transition: 0.3s ease-in-out;
 }
 
-.icon ion-icon:hover{
-	color:#caa9f3;
-	
+.benefit-container {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+	gap: 22px;
 }
 
+.card {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 20px;
+	border: 1px solid #b84aff;
+	border-radius: 20px;
+	background: linear-gradient(135deg, #390052, #180022);
+	box-shadow: 0 0 12px #7b1fa2;
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+	transform: translateY(-6px);
+	box-shadow: 0 0 25px #c45bff;
+}
+
+.card img {
+	width: 110px;
+	height: 110px;
+	object-fit: cover;
+	border-radius: 14px;
+	border: 2px solid #caa9f3;
+	flex-shrink: 0;
+}
+
+.card h3 {
+	color: #e5aaff;
+	font-size: 19px;
+	margin: 0 0 8px;
+}
+
+.card p {
+	color: #eee0f5;
+	line-height: 1.5;
+	font-size: 14px;
+	margin: 0;
+}
+
+@media (max-width: 680px) {
+	.container,
+	.card {
+		flex-direction: column;
+		text-align: center;
+	}
+
+	.container img,
+	.card img {
+		width: 100%;
+		height: 180px;
+	}
+
+	.card-content h3,
+	.card-content h4 {
+		text-align: center;
+	}
+}
 </style>
-
 </head>
 <body>
-	<div class="main">
-	  	     <div class="icon">
-	        <h2 class="logo">QaC</h2>
-	   	</div>
-	     <div class="menu">
-<ul class="navbar">
-<li class="navbar"><a class="active" href="index.html"><b>LOGO</a></li></b>
-<li class="navbar"><a href="a1_home.html"><b>HOME</a></li></b>
-<li class="navbar"><a href="a2_dance styles.html"><b>DANCE STYLES</a></li></b>
-<li class="navbar"><a href="a3_history.html"><b>HISTORY</a></li></b>
-<li class="navbar"><a href="a4_benefits.html"><b>BENEFITS</a></li></b>
-<li class="navbar"><a href="a5_dance tips.html"><b>DANCE TIPS</a></li></b>
-<li style="float:right"><a href="about us.html"><b>ABOUT US</a></li></b>
-</ul>
+	<nav class="top-nav" aria-label="Section Navigation">
+		<h2 class="logo">QaC</h2>
+		<ul class="nav-links">
+			<li><a href="#home">Home</a></li>
+			<li><a href="#styles">Dance Styles</a></li>
+			<li><a href="#history">History</a></li>
+			<li><a href="#benefits">Benefits</a></li>
+			<li><a href="#tips">Dance Tips</a></li>
+		</ul>
+		<div class="search">
+			<input class="srch" type="search" placeholder="Type to search">
+			<button class="btn" type="button">Search</button>
+		</div>
+	</nav>
 
-	</div>
-	</div>
-	<div class="search">
-	<input class="srch" type="search" name=" " placeholder="Type to text">
-	<a href="#"> <button class="btn">Search</button></a>
-	</div>
+	<div class="hero-banner">
+		<div class="content">
+			<h1>The Art <br><span>Of Dance</span></h1>
+			<p class="par">Discover the beauty of dance! Explore different styles, learn the basics, and understand how movement brings people, cultures, and creativity together!</p>
+			<button class="cn"><a href="#styles">JOIN US</a></button>
+		</div>
 
-	</div>
-	<div class="content">
-		<h1>The Art <br>Of Dance</br></h1>
-		<p class="par">Discover the beauty of dance!explore different styles,<br>slearn the basics, and understand how movement brings</br> people,cultures, and creativity together!.</p>
-		
-		<button class="cn"><a href="#">JOIN US</a></button>
-		
 		<div class="form">
 			<h2>Login Here</h2>
 			<input type="email" name="email" placeholder="Enter Email Here">
-			<input type="password" name=" " placeholder="Enter Password Here">
-			<button class="btnn"><a href="#">Login</button>
+			<input type="password" name="password" placeholder="Enter Password Here">
+			<button class="btnn"><a href="#">Login</a></button>
 
-		<p class="link">Don't have an account<br>
-		<a href="#">Sign up here </a></p>
-		<p class="liw">Log in with</p>	
-                 
- 		<div class="icon">
-			<a href="#"><ion-icon name="logo-facebook"></ion-icon></a>
-			<a href="#"><ion-icon name="logo-instagram"></ion-icon></a>
-			<a href="#"><ion-icon name="logo-twitter"></ion-icon></a>
-			<a href="#"><ion-icon name="logo-google"></ion-icon></a>
-			<a href="#"><ion-icon name="logo-skype"></ion-icon></a>
-		</div>
+			<p class="link">Don't have an account?<br>
+			<a href="#">Sign up here</a></p>
+			<p class="liw">Log in with</p>
+
+			<div class="icon">
+				<a href="#" aria-label="Facebook"><ion-icon name="logo-facebook"></ion-icon></a>
+				<a href="#" aria-label="Instagram"><ion-icon name="logo-instagram"></ion-icon></a>
+				<a href="#" aria-label="Twitter"><ion-icon name="logo-twitter"></ion-icon></a>
+				<a href="#" aria-label="Google"><ion-icon name="logo-google"></ion-icon></a>
+				<a href="#" aria-label="Skype"><ion-icon name="logo-skype"></ion-icon></a>
 			</div>
 		</div>
-	   </div>
 	</div>
-	<script src="https://unpkg.com/ionicons@5.4.0/dist/ionicons.js"></script>
 
+	<section id="home">
+		<h1 class="section-banner">Explore The Art Of Dance</h1>
+		<p class="intro-text">Welcome to Dance Hub! Discover the beauty, creativity, and passion of dancing. Explore different dance styles, learn about its history, and understand how dancing can improve your physical and mental well-being.</p>
+		<p class="intro-text">Dance is more than just movement. It is a way of expressing emotions, telling stories, and connecting with others through rhythm and music. Our goal is to educate, inspire, and encourage everyone to appreciate the art of dance.</p>
+	</section>
 
+	<section id="styles">
+		<h2 class="section-banner">Dance Styles</h2>
+
+		<div class="container">
+			<img src="E:\OneDrive - DEPARTMENT OF EDUCATION\Website_Cipriano, Quenny A\images\BALLET PIC.jpg" alt="Ballet">
+			<div class="card-content">
+				<h3>BALLET</h3>
+				<p>A graceful, highly disciplined, and structured dance originating from the Italian Renaissance and refined in France and Russia, focusing on precise footwork, posture, and pointe work.</p>
+				<a href="https://www.youtube.com/watch?v=0GsajWIF3ws&list=RD0GsajWIF3ws&start_radio=1">♡ Swan Lake – Dance of the Cygnets (The Royal Ballet) ♡</a>
+			</div>
+		</div>
+
+		<div class="container">
+			<img src="E:\OneDrive - DEPARTMENT OF EDUCATION\Website_Cipriano, Quenny A\images\Hiphop pic.jpg" alt="Hip-Hop">
+			<div class="card-content">
+				<h4>Hip-Hop / Street Dance</h4>
+				<p>An energetic and improvisational urban style that emerged in the 1970s, encompassing breaking, popping, locking, and freestyle movements.</p>
+				<a href="https://www.youtube.com/watch?v=NXPQsHD-iYI">♡ 1st Round / IDL 2026 Seoul (Judas) ♡</a>
+			</div>
+		</div>
+
+		<div class="container">
+			<img src="E:\OneDrive - DEPARTMENT OF EDUCATION\Website_Cipriano, Quenny A\images\Ballroom and Latin pic.jpg" alt="Ballroom and Latin">
+			<div class="card-content">
+				<h4>Ballroom and Latin</h4>
+				<p>Partnered dances divided into smooth/standard styles (such as the Waltz, Tango, and Foxtrot) and rhythmic/Latin styles (such as the Cha-Cha, Salsa, Rumba, and Bachata).</p>
+				<a href="https://www.youtube.com/watch?v=LT-j_BftvzM">♡ Stefano Di Filippo & Dasha Presentation Dance UK Open 2019 DSI TV ♡</a>
+			</div>
+		</div>
+
+		<div class="container">
+			<img src="E:\OneDrive - DEPARTMENT OF EDUCATION\Website_Cipriano, Quenny A\images\Contemporary and Modern pic.jpg" alt="Contemporary and Modern">
+			<div class="card-content">
+				<h4>Contemporary and Modern</h4>
+				<p>Expressive styles that blend the technique of ballet and modern dance, emphasizing fluid torso movements, floorwork, and emotional storytelling.</p>
+				<a href="https://www.youtube.com/watch?v=iaJNX6pa2Tc">♡ Hiraya Contemporary Dance Company | Dance Supremacy International 2024 | Big Crew Div ♡</a>
+			</div>
+		</div>
+
+		<div class="container">
+			<img src="E:\OneDrive - DEPARTMENT OF EDUCATION\Website_Cipriano, Quenny A\images\Jazz pic.jpg" alt="Jazz">
+			<div class="card-content">
+				<h4>Jazz</h4>
+				<p>An upbeat, dynamic style with African roots, known for sharp, dramatic movements, isolations, and syncopated rhythm.</p>
+				<a href="https://www.youtube.com/watch?v=CSJmFw_aBoQ">♡ BILLIE JEAN: Jazz Large Group (2026) ♡</a>
+			</div>
+		</div>
+
+		<div class="container">
+			<img src="E:\OneDrive - DEPARTMENT OF EDUCATION\Website_Cipriano, Quenny A\images\Tap dance pic.jpg" alt="Tap Dance">
+			<div class="card-content">
+				<h4>Tap Dance</h4>
+				<p>A percussive dance style where dancers wear shoes with metal plates to create crisp, rhythmic sounds with their feet.</p>
+				<a href="https://www.youtube.com/watch?v=Q4FYNF02yEM">♡ "Cups" Tap Dance - Anna Kendrick (Pitch Perfect) @ChrisRiceNY ♡</a>
+			</div>
+		</div>
+
+		<div class="container">
+			<img src="E:\OneDrive - DEPARTMENT OF EDUCATION\Website_Cipriano, Quenny A\images\Folk and Cultural dance pic.jpg" alt="Folk and Cultural Dance">
+			<div class="card-content">
+				<h4>Folk and Cultural Dance</h4>
+				<p>Traditional dances passed down through generations such as regional Philippine folk dances like Tinikling, Irish stepdance, or flamenco that celebrate local heritage and storytelling.</p>
+				<a href="https://www.youtube.com/watch?v=emiCwqoPyac">♡ 1st Place: Pandanggo sa Bulig Folk Dance - NCR | National PASUC-NCAF 2026 Folk Dance Competition ♡</a>
+			</div>
+		</div>
+	</section>
+
+	<section id="history">
+		<h1 class="section-banner history-banner">HISTORY OF DANCE</h1>
+		<p class="intro-text">Dance is one of the oldest forms of human expression. It began thousands of years ago when early humans used body movements to communicate, celebrate important events, perform rituals, and express their emotions. Over time, dance developed into different styles and became an important part of culture, entertainment, and art.</p>
+		<div class="image-strip">
+			<img src="E:\OneDrive - DEPARTMENT OF EDUCATION\Website_Cipriano, Quenny A\images\hi pic.jpg" alt="History">
+			<img src="E:\OneDrive - DEPARTMENT OF EDUCATION\Website_Cipriano, Quenny A\images\sto pic.jpg" alt="Story">
+			<img src="E:\OneDrive - DEPARTMENT OF EDUCATION\Website_Cipriano, Quenny A\images\ry pic.jpg" alt="Rhythm">
+		</div>
+
+		<h3 class="section-banner history-banner">THE ORIGIN OF DANCE</h3>
+		<p class="intro-text">Dance existed even before written history. Ancient people used rhythmic movements during religious ceremonies, celebrations, hunting rituals, and community gatherings. As civilizations developed, dance became more organized and gained different meanings in different societies.</p>
+		<div class="image-strip">
+			<img src="E:\OneDrive - DEPARTMENT OF EDUCATION\Website_Cipriano, Quenny A\images\1.jpg" alt="Origin 1">
+			<img src="E:\OneDrive - DEPARTMENT OF EDUCATION\Website_Cipriano, Quenny A\images\2.jpg" alt="Origin 2">
+			<img src="E:\OneDrive - DEPARTMENT OF EDUCATION\Website_Cipriano, Quenny A\images\3.jpg" alt="Origin 3">
+		</div>
+
+		<h4 class="section-banner history-banner">EVOLUTION OF DANCE THROUGH TIME</h4>
+		<div class="dance-container">
+			<div class="dance-card">
+				<img src="E:\OneDrive - DEPARTMENT OF EDUCATION\Website_Cipriano, Quenny A\images\4.jpg" alt="Ancient Times">
+				<div class="dance-info">
+					<h4>Ancient Times</h4>
+					<p>Dance was used in religious ceremonies, celebrations, and storytelling.</p>
+				</div>
+			</div>
+
+			<div class="dance-card">
+				<img src="E:\OneDrive - DEPARTMENT OF EDUCATION\Website_Cipriano, Quenny A\images\5.jpg" alt="Middle Ages and Renaissance">
+				<div class="dance-info">
+					<h4>Middle Ages and Renaissance</h4>
+					<p>Dance became popular during festivals, royal gatherings, and social events. Ballet also began developing during the Renaissance.</p>
+				</div>
+			</div>
+
+			<div class="dance-card">
+				<img src="E:\OneDrive - DEPARTMENT OF EDUCATION\Website_Cipriano, Quenny A\images\6.jpg" alt="19th Century">
+				<div class="dance-info">
+					<h4>19th Century</h4>
+					<p>Ballet became more established, while other theatrical and social dance forms continued to develop.</p>
+				</div>
+			</div>
+
+			<div class="dance-card">
+				<img src="E:\OneDrive - DEPARTMENT OF EDUCATION\Website_Cipriano, Quenny A\images\8.jpg" alt="20th Century">
+				<div class="dance-info">
+					<h4>20th Century</h4>
+					<p>New styles emerged, including jazz, hip-hop, modern dance, and contemporary dance.</p>
+				</div>
+			</div>
+
+			<div class="dance-card">
+				<img src="E:\OneDrive - DEPARTMENT OF EDUCATION\Website_Cipriano, Quenny A\images\9.jpg" alt="21st Century">
+				<div class="dance-info">
+					<h4>21st Century</h4>
+					<p>Dance continues to evolve through social media, music videos, competitions, and different creative styles.</p>
+				</div>
+			</div>
+		</div>
+
+		<h5 class="section-banner history-banner">HISTORY OF PHILIPPINE DANCE</h5>
+		<p class="intro-text">Philippine dance reflects the country's rich culture and traditions. Before colonization, Filipinos already performed dances during rituals, celebrations, and community gatherings. Through time, Philippine dance was influenced by different cultures while preserving its unique identity. Some famous traditional Philippine dances include:</p>
+
+		<div class="dance-container">
+			<div class="dance-card">
+				<img src="E:\OneDrive - DEPARTMENT OF EDUCATION\Website_Cipriano, Quenny A\images\10.jpg" alt="Tinikling">
+				<div class="dance-info">
+					<h4>Tinikling</h4>
+					<p>A traditional dance inspired by the movements of the tikling bird.</p>
+				</div>
+			</div>
+
+			<div class="dance-card">
+				<img src="E:\OneDrive - DEPARTMENT OF EDUCATION\Website_Cipriano, Quenny A\images\12.jpg" alt="Carinosa">
+				<div class="dance-info">
+					<h4>Carinosa</h4>
+					<p>A romantic folk dance that uses a fan and handkerchief.</p>
+				</div>
+			</div>
+
+			<div class="dance-card">
+				<img src="E:\OneDrive - DEPARTMENT OF EDUCATION\Website_Cipriano, Quenny A\images\13.jpg" alt="Singkil">
+				<div class="dance-info">
+					<h4>Singkil</h4>
+					<p>A traditional Maranao dance featuring graceful movements and bamboo poles.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section id="benefits">
+		<header class="hero">
+			<h1>
+				Benefits of
+				<span>DANCE</span>
+			</h1>
+			<p>Dancing improves physical fitness, sharpens cognitive function, reduces stress, and builds social connection.</p>
+		</header>
+
+		<div class="benefit-container">
+			<div class="card">
+				<img src="E:\OneDrive - DEPARTMENT OF EDUCATION\Website_Cipriano, Quenny A\images\h and l.jpg" alt="Heart and lung health">
+				<div>
+					<h3>Heart and lung health</h3>
+					<p>Up-tempo styles act as aerobic exercise, boosting stamina and supporting cardiovascular health.</p>
+				</div>
+			</div>
+
+			<div class="card">
+				<img src="E:\OneDrive - DEPARTMENT OF EDUCATION\Website_Cipriano, Quenny A\images\Strength and calorie burn.jpg" alt="Strength and calorie burn">
+				<div>
+					<h3>Strength and calorie burn</h3>
+					<p>Multi-directional movements work major muscle groups and burn roughly 90 to 252 calories in 30 minutes, depending on style and body weight.</p>
+				</div>
+			</div>
+
+			<div class="card">
+				<img src="E:\OneDrive - DEPARTMENT OF EDUCATION\Website_Cipriano, Quenny A\images\Balance, posture, and bone density.jpg" alt="Balance, posture, and bone density">
+				<div>
+					<h3>Balance, posture, and bone density</h3>
+					<p>Weight-bearing steps and core alignment strengthen bones, improve posture, and sharpen coordination.</p>
+				</div>
+			</div>
+
+			<div class="card">
+				<img src="E:\OneDrive - DEPARTMENT OF EDUCATION\Website_Cipriano, Quenny A\images\Sharper memory and focus.jpg" alt="Sharper memory and focus">
+				<div>
+					<h3>Sharper memory and focus</h3>
+					<p>Learning steps and patterns challenges memory and attention networks in the brain.</p>
+				</div>
+			</div>
+
+			<div class="card">
+				<img src="E:\OneDrive - DEPARTMENT OF EDUCATION\Website_Cipriano, Quenny A\images\Stress and mood relief.jpg" alt="Stress and mood relief">
+				<div>
+					<h3>Stress and mood relief</h3>
+					<p>Physical activity and music lower stress hormones while releasing feel-good chemicals that ease anxiety and lift mood.</p>
+				</div>
+			</div>
+
+			<div class="card">
+				<img src="E:\OneDrive - DEPARTMENT OF EDUCATION\Website_Cipriano, Quenny A\images\Confidence and expression.jpg" alt="Confidence and expression">
+				<div>
+					<h3>Confidence and expression</h3>
+					<p>Mastering routines and moving freely builds self-esteem and offers a healthy outlet for emotion.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section id="tips">
+		<h1 class="section-banner">DANCE TIPS</h1>
+
+		<div class="container">
+			<div class="card-content">
+				<h3>Keep movements small and relaxed</h3>
+				<p>Big, forced motions often look stiff or awkward, especially in crowded spaces.</p>
+			</div>
+		</div>
+
+		<div class="container">
+			<div class="card-content">
+				<h4>Use simple upper-body and arm motions</h4>
+				<p>Shoulder rolls, gentle weight shifts, or relaxed arm movements look natural without drawing extra attention.</p>
+			</div>
+		</div>
+
+		<div class="container">
+			<div class="card-content">
+				<h4>Add energy and intention</h4>
+				<p>Move with a little power rather than looking hesitant, and avoid stiff or awkward hand positions.</p>
+			</div>
+		</div>
+
+		<div class="container">
+			<div class="card-content">
+				<h4>Break routines into chunks</h4>
+				<p>Learn dances in smaller sections (such as counts of eight) and practice slowly before speeding up.</p>
+			</div>
+		</div>
+
+		<div class="container">
+			<div class="card-content">
+				<h4>Focus on basics and musicality</h4>
+				<p>Listen to the beat, melody, and lyrics while drilling foundational steps and grooves.</p>
+			</div>
+		</div>
+
+		<div class="container">
+			<div class="card-content">
+				<h4>Warm up and stay consistent</h4>
+				<p>Stretch before dancing and practice regularly to build balance, control, and muscle memory.</p>
+				<a href="https://www.youtube.com/watch?v=Q4FYNF02yEM">Watch Tap Dance Example</a>
+			</div>
+		</div>
+	</section>
+
+	<script type="module" src="https://unpkg.com/ionicons@5.4.0/dist/ionicons/ionicons.esm.js"></script>
+	<script nomodule src="https://unpkg.com/ionicons@5.4.0/dist/ionicons/ionicons.js"></script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
